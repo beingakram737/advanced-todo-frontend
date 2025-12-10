@@ -7,7 +7,7 @@ import TaskForm from './components/TaskForm';
 import './App.css'; 
 
 // डिप्लॉय करते समय इस URL को अपने Render/API URL से बदलें
-const API_BASE_URL = 'https://akram-todo-api.onrender.com';
+const API_BASE_URL = 'https://advanced-todo-api.onrender.com';
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -17,13 +17,14 @@ function App() {
 
   // --- 1. READ: डेटाबेस से टास्क लोड करना ---
   const fetchTasks = async () => {
-    try {
-      const response = await axios.get(API_BASE_URL);
-      setTasks(response.data); 
-    } catch (error) {
-      console.error("Error fetching tasks:", error);
-    }
-  };
+  try {
+    // API_BASE_URL के साथ "/tasks" जोड़ें (404 एरर के लिए फिक्स)
+    const response = await axios.get(`${API_BASE_URL}/tasks`); 
+    setTasks(response.data); 
+  } catch (error) {
+    console.error("Error fetching tasks:", error);
+  }
+};
 
   useEffect(() => {
     fetchTasks();
@@ -37,7 +38,7 @@ function App() {
       completed: false,
     };
     try {
-      const response = await axios.post(API_BASE_URL, newTask);
+     const response = await axios.post(`${API_BASE_URL}/tasks`, newTask);
       setTasks(prevTasks => [...prevTasks, response.data]);
     } catch (error) {
       console.error("Error adding task:", error);
@@ -47,7 +48,7 @@ function App() {
   // --- 3. DELETE: टास्क हटाना ---
   const deleteTask = async (id) => {
     try {
-      await axios.delete(`${API_BASE_URL}/${id}`);
+     await axios.delete(`${API_BASE_URL}/tasks/${id}`);
       setTasks(prevTasks => prevTasks.filter(task => task._id !== id));
     } catch (error) {
       console.error("Error deleting task:", error);
@@ -62,7 +63,7 @@ function App() {
     const newCompletedStatus = !taskToUpdate.completed;
     
     try {
-      const response = await axios.put(`${API_BASE_URL}/${id}`, { 
+     const response = await axios.put(`${API_BASE_URL}/tasks/${id}`, { 
         completed: newCompletedStatus 
       });
 
@@ -81,7 +82,7 @@ function App() {
     const newTimestamp = new Date(newDatetime).getTime();
     
     try {
-      const response = await axios.put(`${API_BASE_URL}/${id}`, {
+      const response = await axios.put(`${API_BASE_URL}/tasks/${id}`, {
         title: newTitle,
         timestamp: newTimestamp,
       });
