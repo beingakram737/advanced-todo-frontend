@@ -11,3 +11,23 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+
+.edit-error-message {
+  color: #dc3545; /* Red color for error */
+  font-size: 0.9em;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  background-color: #f8d7da; /* Light red background */
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Update editing container to accommodate the error message better */
+.task-item.editing {
+    /* Keep existing styles */
+    align-items: center; /* Center the whole block */
+    width: 100%;
+}
